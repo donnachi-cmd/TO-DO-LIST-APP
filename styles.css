@@ -1,0 +1,157 @@
+/* Colour palette */
+:root {
+  --cream: #F8F5E9;
+  --grass: #86A873;
+  --sage: #C7DDB4;
+  --blossom: #F2A6B3;
+  --pink: #F8D5D9;
+  --wood: #8B6348;
+  --dark: #49372D;
+  --pixel-font: "Pixelify Sans", monospace;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--sage);
+  color: var(--dark);
+  font-family: Nunito, system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+h1, h2, h3, button, .xp-counter { font-family: var(--pixel-font); }
+
+/* Header: sky, with a grass block strip over dirt */
+.site-header {
+  position: relative;
+  padding: 24px 16px 52px;
+  text-align: center;
+  background: var(--pink);
+}
+.site-header h1 { margin: 0; font-size: clamp(2.2rem, 9vw, 3.5rem); text-shadow: 4px 4px 0 var(--blossom); }
+.site-header p { margin: 4px; }
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 28px;
+  background:
+    repeating-linear-gradient(90deg, var(--grass) 0 12px, transparent 12px 24px) 0 8px / 100% 6px no-repeat,
+    linear-gradient(var(--grass) 0 8px, var(--wood) 8px);
+}
+.xp-counter {
+  display: inline-block;
+  padding: 2px 16px;
+  background: var(--cream);
+  border: 4px solid var(--dark);
+}
+
+.journal { max-width: 760px; margin: auto; padding: 16px; }
+
+/* Shared pixel frame */
+.progress-panel, #daily-section, #completed-section, dialog {
+  background: var(--cream);
+  border: 4px solid var(--dark);
+  box-shadow: 6px 6px 0 var(--wood);
+  padding: 16px;
+  margin: 24px 0;
+}
+
+/* Wooden sign headings */
+h2 {
+  width: fit-content;
+  margin: 0 auto 16px;
+  padding: 4px 20px;
+  color: var(--cream);
+  background: var(--wood);
+  border: 4px solid var(--dark);
+  text-align: center;
+}
+
+/* Tiny pixel flower, drawn with box shadows */
+h2::after {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-left: 14px;
+  vertical-align: middle;
+  background: #F8F5E9;
+  box-shadow: 0 -5px var(--blossom), 0 5px var(--blossom), -5px 0 var(--blossom), 5px 0 var(--blossom);
+}
+
+progress { width: 100%; height: 24px; appearance: none; border: 4px solid var(--dark); background: var(--pink); }
+progress::-webkit-progress-bar { background: var(--pink); }
+progress::-webkit-progress-value { background: var(--grass); }
+progress::-moz-progress-bar { background: var(--grass); }
+
+/* Buttons and fields */
+button, input, textarea, select {
+  font-size: 1rem;
+  color: var(--dark);
+  border: 3px solid var(--dark);
+  padding: 8px 12px;
+}
+input, textarea, select { background: white; font-family: inherit; }
+button { background: var(--cream); box-shadow: 0 4px 0 var(--dark); cursor: pointer; }
+button:active { transform: translateY(4px); box-shadow: none; }
+button[aria-pressed="true"] { background: var(--blossom); }
+#add-quest-button, button[type="submit"] { background: var(--grass); font-weight: 700; }
+:focus-visible { outline: 4px dashed var(--dark); outline-offset: 3px; }
+
+.toolbar, .filters, .card-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* Inventory-style quest cards */
+.quest-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.quest-card {
+  padding: 12px;
+  background: var(--sage);
+  border: 4px solid;
+  border-color: var(--wood) white white var(--wood);
+  overflow-wrap: anywhere;
+}
+.quest-card h3, .quest-card p { margin: 0 0 6px; }
+.quest-card.done { background: var(--pink); }
+.quest-card.done h3 { text-decoration: line-through; }
+.badge { display: inline-block; padding: 0 8px; border: 2px solid var(--dark); font-weight: 700; }
+.priority-low { background: var(--cream); }
+.priority-medium { background: var(--blossom); }
+.priority-high { background: var(--dark); color: var(--cream); }
+
+#empty-state, #completed-list:empty::after { text-align: center; }
+#completed-list:empty::after { content: "No completed quests yet."; }
+
+/* Pop-up form */
+dialog { width: min(92vw, 440px); color: var(--dark); }
+dialog::backdrop { background: rgb(73 55 45 / 0.6); }
+#quest-form { display: grid; gap: 8px; }
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90vw;
+  font: 700 1.2rem var(--pixel-font);
+}
+#toast:not(:empty) { padding: 12px 20px; background: var(--blossom); border: 4px solid var(--dark); }
+
+.just-completed { animation: quest-pop 0.5s steps(5); }
+@keyframes quest-pop {
+  0% { transform: scale(0.9); }
+  60% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+@media (max-width: 520px) {
+  .toolbar { flex-direction: column; align-items: stretch; }
+  .filters button { flex: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .just-completed { animation: none; }
+  button:active { transform: none; }
+}
